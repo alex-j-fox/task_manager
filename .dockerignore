@@ -1,0 +1,23 @@
+# Исключаем Git
+.git/
+.github/
+
+# Исключаем временные и кэшированные файлы
+htmlcov/
+.idea/
+__pycache__/
+.pytest_cache/
+.venv/
+.python_version
+
+# Исключаем конфиденциальные файлы
+.env
+.env.sample
+
+# Исключаем файлы базы данных и отчеты
+db.sqlite3
+coverage.xml
+.coverage
+debug.log
+
+# Исключаем файлы, не нужные в образе

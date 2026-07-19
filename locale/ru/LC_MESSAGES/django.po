@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-11 15:16+0300\n"
+"POT-Creation-Date: 2026-07-18 01:21+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,16 +24,19 @@ msgstr ""
 msgid "Users"
 msgstr "Пользователи"
 
-#: task_manager/context_processors.py:28 templates/statuses/index.html:7
+#: task_manager/context_processors.py:28 templates/index.html:23
+#: templates/statuses/index.html:7
 msgid "Statuses"
 msgstr "Статусы"
 
-#: task_manager/context_processors.py:34 task_manager/tasks/models.py:25
-#: templates/labels/index.html:7 templates/tasks/detail.html:40
+#: task_manager/context_processors.py:34 task_manager/tasks/models.py:44
+#: templates/index.html:26 templates/labels/index.html:7
+#: templates/tasks/detail.html:40 templates/tasks/detail.html:97
 msgid "Labels"
 msgstr "Метки"
 
-#: task_manager/context_processors.py:40 templates/tasks/index.html:7
+#: task_manager/context_processors.py:40 templates/index.html:20
+#: templates/tasks/index.html:8
 msgid "Tasks"
 msgstr "Задачи"
 
@@ -49,159 +52,149 @@ msgstr "Выход"
 msgid "Login"
 msgstr "Вход"
 
-#: task_manager/context_processors.py:68 task_manager/users/views.py:32
+#: task_manager/context_processors.py:68 templates/users/create.html:7
 msgid "Registration"
 msgstr "Регистрация"
 
+#: task_manager/labels/forms.py:60 task_manager/labels/models.py:12
+#: task_manager/statuses/forms.py:60 task_manager/statuses/models.py:12
+msgid "Color"
+msgstr "Цвет"
+
 #: task_manager/labels/models.py:7 task_manager/statuses/models.py:7
-#: task_manager/tasks/models.py:8 templates/labels/index.html:15
-#: templates/statuses/index.html:15 templates/tasks/index.html:27
+#: task_manager/tasks/models.py:27 templates/labels/index.html:15
+#: templates/statuses/index.html:15 templates/tasks/index.html:46
 msgid "Name"
 msgstr "Имя"
 
-#: task_manager/labels/tests.py:130 task_manager/labels/tests.py:217
-#: task_manager/statuses/tests.py:130 task_manager/statuses/tests.py:217
+#: task_manager/labels/models.py:13 task_manager/statuses/models.py:13
+msgid "Color code in HEX format (e.g., #28a745)"
+msgstr "Цветовой код в формате HEX (например, #28a745)"
+
+#: task_manager/labels/tests.py:130 task_manager/statuses/tests.py:130
+#: task_manager/statuses/tests.py:217
 msgid "This field is required."
 msgstr "Обязательное поле."
 
-#: task_manager/labels/tests.py:155 task_manager/labels/tests.py:254
-msgid "Label with this Name already exists."
-msgstr "Метка с таким именем уже существует."
-
-#: task_manager/labels/views.py:33
+#: task_manager/labels/views.py:23
 msgid "Label successfully created"
 msgstr "Метка успешно создана"
 
-#: task_manager/labels/views.py:34 templates/labels/index.html:8
-msgid "Create label"
-msgstr "Создать метку"
-
-#: task_manager/labels/views.py:35 task_manager/statuses/views.py:36
-#: task_manager/tasks/views.py:59
-msgid "Create"
-msgstr "Создать"
-
-#: task_manager/labels/views.py:46
+#: task_manager/labels/views.py:31
 msgid "Label successfully updated"
 msgstr "Метка успешно изменена"
 
-#: task_manager/labels/views.py:47
-msgid "Change label"
-msgstr "Изменение метки"
-
-#: task_manager/labels/views.py:48 task_manager/statuses/views.py:49
-#: task_manager/tasks/views.py:94 task_manager/users/views.py:45
-msgid "Change"
-msgstr "Изменить"
-
-#: task_manager/labels/views.py:61
+#: task_manager/labels/views.py:38
 msgid "Label successfully deleted"
 msgstr "Метка успешно удалена"
 
-#: task_manager/labels/views.py:62
+#: task_manager/labels/views.py:39
 msgid "Cannot delete label because it is in use"
 msgstr "Невозможно удалить метку, потому что она используется"
 
-#: task_manager/labels/views.py:63
-msgid "Deleting a label"
-msgstr "Удаление метки"
-
-#: task_manager/mixins.py:21
+#: task_manager/mixins.py:29
 msgid "You are not authorized! Please log in."
 msgstr "Вы не авторизованы! Пожалуйста, выполните вход."
 
-#: task_manager/mixins.py:24
+#: task_manager/mixins.py:32
 msgid "You don't have permission to change other user"
 msgstr "У вас нет прав для изменения другого пользователя."
 
-#: task_manager/statuses/tests.py:155 task_manager/statuses/tests.py:254
-msgid "Status with this Name already exists."
-msgstr "Статус с таким именем уже существует."
-
-#: task_manager/statuses/views.py:34
+#: task_manager/statuses/views.py:23
 msgid "Status successfully created"
 msgstr "Статус успешно создан"
 
-#: task_manager/statuses/views.py:35 templates/statuses/index.html:8
-msgid "Create status"
-msgstr "Создать статус"
-
-#: task_manager/statuses/views.py:47
+#: task_manager/statuses/views.py:31
 msgid "Status successfully updated"
 msgstr "Статус успешно изменен"
 
-#: task_manager/statuses/views.py:48
-msgid "Change status"
-msgstr "Изменение статуса"
-
-#: task_manager/statuses/views.py:62
+#: task_manager/statuses/views.py:38
 msgid "Status successfully deleted"
 msgstr "Статус успешно удален"
 
-#: task_manager/statuses/views.py:63
+#: task_manager/statuses/views.py:39
 msgid "Cannot delete status because it is in use"
 msgstr "Невозможно удалить статус, потому что он используется"
 
-#: task_manager/statuses/views.py:64
-msgid "Deleting a status"
-msgstr "Удаление статуса"
-
-#: task_manager/tasks/forms.py:26 task_manager/tasks/models.py:13
-#: templates/tasks/detail.html:29 templates/tasks/index.html:28
-msgid "Status"
-msgstr "Статус"
-
-#: task_manager/tasks/forms.py:28 task_manager/tasks/models.py:20
-#: templates/tasks/detail.html:24 templates/tasks/index.html:30
-msgid "Executor"
-msgstr "Исполнитель"
-
-#: task_manager/tasks/forms.py:30
+#: task_manager/tasks/forms.py:62 templates/tasks/index.html:55
 msgid "Label"
 msgstr "Метка"
 
-#: task_manager/tasks/forms.py:32
+#: task_manager/tasks/forms.py:64
 msgid "Only your tasks"
 msgstr "Только свои задачи"
 
-#: task_manager/tasks/models.py:9
+#: task_manager/tasks/models.py:28 templates/tasks/detail.html:111
 msgid "Description"
 msgstr "Описание"
 
-#: task_manager/tasks/models.py:16 templates/tasks/detail.html:19
-#: templates/tasks/index.html:29
+#: task_manager/tasks/models.py:32 templates/tasks/detail.html:29
+#: templates/tasks/detail.html:83 templates/tasks/index.html:47
+#: templates/tasks/index.html:51
+msgid "Status"
+msgstr "Статус"
+
+#: task_manager/tasks/models.py:35 templates/tasks/detail.html:19
+#: templates/tasks/detail.html:69 templates/tasks/index.html:48
+#: templates/tasks/index.html:52
 msgid "Author"
 msgstr "Автор"
 
-#: task_manager/tasks/views.py:57
+#: task_manager/tasks/models.py:39 templates/tasks/detail.html:24
+#: templates/tasks/detail.html:75 templates/tasks/index.html:49
+#: templates/tasks/index.html:53
+msgid "Executor"
+msgstr "Исполнитель"
+
+#: task_manager/tasks/models.py:49 templates/tasks/detail.html:121
+msgid "Image"
+msgstr "Изображение"
+
+#: task_manager/tasks/models.py:54
+msgid "Upload an image (JPG, PNG, GIF, WEBP)"
+msgstr "Загрузите изображение (JPG, PNG, GIF, WEBP)"
+
+#: task_manager/tasks/models.py:58 templates/tasks/detail.html:150
+msgid "Video"
+msgstr "Видео"
+
+#: task_manager/tasks/models.py:63
+msgid "Upload a video (MP4, MOV, AVI, WEBM)"
+msgstr "Загрузите видео (MP4, MOV, AVI, WEBM)"
+
+#: task_manager/tasks/models.py:67
+msgid "Attachment"
+msgstr "Прикрепленные файлы"
+
+#: task_manager/tasks/models.py:72
+msgid "Upload a file (PDF, DOC, TXT)"
+msgstr "Загрузите файл (PDF, DOC, TXT)"
+
+#: task_manager/tasks/models.py:76
+msgid "Image alt text"
+msgstr "Альтернативный текст изображения"
+
+#: task_manager/tasks/models.py:77
+msgid "Video duration"
+msgstr "Продолжительность видео"
+
+#: task_manager/tasks/models.py:78
+msgid "File size (bytes)"
+msgstr "Размер файла (байты)"
+
+#: task_manager/tasks/views.py:41
 msgid "Task successfully created"
 msgstr "Задача успешно создана"
 
-#: task_manager/tasks/views.py:58 templates/tasks/index.html:8
-msgid "Create task"
-msgstr "Создать задачу"
-
-#: task_manager/tasks/views.py:81
-msgid "View a task"
-msgstr "Просмотр задачи"
-
-#: task_manager/tasks/views.py:92
+#: task_manager/tasks/views.py:77
 msgid "Task successfully updated"
 msgstr "Задача успешно изменена"
 
-#: task_manager/tasks/views.py:93
-msgid "Change task"
-msgstr "Изменение задачи"
-
-#: task_manager/tasks/views.py:107
+#: task_manager/tasks/views.py:94
 msgid "Task successfully deleted"
 msgstr "Задача успешно удалена"
 
-#: task_manager/tasks/views.py:108
-msgid "Deleting a task"
-msgstr "Удаление задачи"
-
-#: task_manager/tasks/views.py:122
+#: task_manager/tasks/views.py:109
 msgid "Only the author can delete the task"
 msgstr "Задачу может удалить только ее автор"
 
@@ -209,40 +202,38 @@ msgstr "Задачу может удалить только ее автор"
 msgid "A user with that username already exists."
 msgstr "Пользователь с таким именем уже существует."
 
-#: task_manager/users/views.py:30
+#: task_manager/users/views.py:25
 msgid "User successfully registered"
 msgstr "Пользователь успешно зарегистрирован"
 
-#: task_manager/users/views.py:33
-msgid "Register"
-msgstr "Зарегистрировать"
-
-#: task_manager/users/views.py:43
+#: task_manager/users/views.py:35
 msgid "User successfully updated"
 msgstr "Пользователь успешно изменен"
 
 #: task_manager/users/views.py:44
-msgid "Change user"
-msgstr "Изменение пользователя"
-
-#: task_manager/users/views.py:54
 msgid "User successfully deleted"
 msgstr "Пользователь успешно удален"
 
-#: task_manager/users/views.py:66
+#: task_manager/users/views.py:58
 msgid "Cannot delete user because it is in use"
 msgstr "Невозможно удалить пользователя, потому что он используется"
 
 #: task_manager/views.py:15
 msgid "You are logged in"
-msgstr "Вы залогинены"
+msgstr "Вы успешно вошли в систему"
 
 #: task_manager/views.py:28
 msgid "You are logged out"
-msgstr "Вы разлогинены"
+msgstr "Вы вышли из системы"
 
-#: templates/base.html:14 templates/base.html:15
+#: templates/base.html:15
 msgid "Task manager Hexlet"
+msgstr "Менеджер задач Хекслет"
+
+#: templates/base.html:16
+#, fuzzy
+#| msgid "Task manager Hexlet"
+msgid "Task manager SmartNetwork"
 msgstr "Менеджер задач Хекслет"
 
 #: templates/errors/404.html:8
@@ -269,25 +260,41 @@ msgstr "Ошибка сервера"
 msgid "The server encountered an error. Please try again later."
 msgstr "На сервере произошла ошибка. Пожалуйста, повторите попытку позже."
 
-#: templates/includes/footer.html:5
-msgid "Hexlet"
-msgstr "Хекслет"
+#: templates/includes/footer.html:5 templates/index.html:13
+#: templates/index.html:29
+msgid "SmartNetwork"
+msgstr "SmartNetwork - Умный интернет"
 
-#: templates/includes/navbar.html:6
+#: templates/includes/navbar.html:6 templates/index.html:14
+#: templates/index.html:30
 msgid "Task manager"
 msgstr "Менеджер задач"
 
-#: templates/index.html:12
-msgid "Hello from Hexlet!"
-msgstr "Привет от Хекслета!"
+#: templates/index.html:35
+msgid "Go to SmartNetwork"
+msgstr "Перейти на сайт SmartNetwork"
 
-#: templates/index.html:13
-msgid "Practical programming courses"
-msgstr "Практические курсы по программированию"
+#: templates/labels/create.html:7 templates/labels/index.html:8
+msgid "Create label"
+msgstr "Создать метку"
 
-#: templates/index.html:16
-msgid "Learn more"
-msgstr "Узнать больше"
+#: templates/labels/create.html:9 templates/statuses/create.html:9
+#: templates/tasks/create.html:9
+msgid "Create"
+msgstr "Создать"
+
+#: templates/labels/create.html:12 templates/labels/delete.html:15
+#: templates/labels/update.html:12 templates/statuses/create.html:12
+#: templates/statuses/delete.html:15 templates/statuses/update.html:12
+#: templates/tasks/create.html:12 templates/tasks/delete.html:15
+#: templates/tasks/update.html:12 templates/users/create.html:12
+#: templates/users/delete.html:15 templates/users/update.html:12
+msgid "Cancel"
+msgstr "Отмена"
+
+#: templates/labels/delete.html:7
+msgid "Deleting a label"
+msgstr "Удаление метки"
 
 #: templates/labels/delete.html:8 templates/statuses/delete.html:8
 #: templates/tasks/delete.html:8 templates/users/delete.html:8
@@ -300,35 +307,149 @@ msgid "Yes, delete"
 msgstr "Да, удалить"
 
 #: templates/labels/index.html:14 templates/statuses/index.html:14
-#: templates/tasks/index.html:26 templates/users/index.html:12
+#: templates/tasks/index.html:45 templates/users/index.html:12
 msgid "ID"
 msgstr ""
 
 #: templates/labels/index.html:16 templates/statuses/index.html:16
-#: templates/tasks/detail.html:34 templates/tasks/index.html:31
+#: templates/tasks/detail.html:34 templates/tasks/detail.html:91
+#: templates/tasks/index.html:50 templates/tasks/index.html:54
 #: templates/users/index.html:15
 msgid "Created at"
 msgstr "Дата создания"
 
 #: templates/labels/index.html:28 templates/statuses/index.html:28
-#: templates/tasks/detail.html:51 templates/tasks/index.html:46
-#: templates/users/index.html:28
-msgid "Update"
-msgstr "Изменить"
-
-#: templates/labels/index.html:30 templates/statuses/index.html:30
-#: templates/tasks/detail.html:53 templates/tasks/index.html:48
+#: templates/tasks/detail.html:53 templates/tasks/detail.html:224
+#: templates/tasks/index.html:79 templates/tasks/index.html:82
 #: templates/users/index.html:30
 msgid "Delete"
 msgstr "Удалить"
+
+#: templates/labels/update.html:7
+msgid "Change label"
+msgstr "Изменение метки"
+
+#: templates/labels/update.html:9 templates/tasks/detail.html:51
+#: templates/users/index.html:28
+msgid "Update"
+msgstr "Изменить"
 
 #: templates/login.html:10
 msgid "Sign in"
 msgstr "Войти"
 
-#: templates/tasks/index.html:16
+#: templates/statuses/create.html:7 templates/statuses/index.html:8
+msgid "Create status"
+msgstr "Создать статус"
+
+#: templates/statuses/delete.html:7
+msgid "Deleting a status"
+msgstr "Удаление статуса"
+
+#: templates/statuses/update.html:7
+msgid "Change status"
+msgstr "Изменение статуса"
+
+#: templates/statuses/update.html:9 templates/tasks/update.html:9
+#: templates/users/update.html:9
+msgid "Change"
+msgstr "Изменить"
+
+#: templates/tasks/create.html:7 templates/tasks/index.html:9
+msgid "Create task"
+msgstr "Создать задачу"
+
+#: templates/tasks/delete.html:7
+msgid "Deleting a task"
+msgstr "Удаление задачи"
+
+#: templates/tasks/detail.html:7
+msgid "View a task"
+msgstr "Просмотр задачи"
+
+#: templates/tasks/detail.html:61
+msgid "Task information"
+msgstr "Информация о задаче"
+
+#: templates/tasks/detail.html:78
+msgid "Not assigned"
+msgstr "Не назначен"
+
+#: templates/tasks/detail.html:105 templates/tasks/index.html:75
+msgid "No labels"
+msgstr "Нет меток"
+
+#: templates/tasks/detail.html:114
+#, fuzzy
+#| msgid "Description"
+msgid "No description"
+msgstr "Описание"
+
+#: templates/tasks/detail.html:137 templates/tasks/detail.html:167
+msgid "Open"
+msgstr "Открыть"
+
+#: templates/tasks/detail.html:142
+msgid "No image"
+msgstr "Нет изображения"
+
+#: templates/tasks/detail.html:158
+msgid "Your browser does not support video."
+msgstr "Ваш браузер не поддерживает видео"
+
+#: templates/tasks/detail.html:162
+#, fuzzy
+#| msgid "Description"
+msgid "Duration"
+msgstr "Описание"
+
+#: templates/tasks/detail.html:172
+msgid "No video"
+msgstr "Нет видео"
+
+#: templates/tasks/detail.html:180
+msgid "Attached file"
+msgstr "Прикрепленный файл"
+
+#: templates/tasks/detail.html:196
+msgid "Size"
+msgstr "Размер"
+
+#: templates/tasks/detail.html:201
+msgid "Download"
+msgstr "Скачать"
+
+#: templates/tasks/detail.html:207
+msgid "No attachment files"
+msgstr "Нет прикрепленных файлов"
+
+#: templates/tasks/detail.html:218
+msgid "Back"
+msgstr "Назад"
+
+#: templates/tasks/detail.html:221
+msgid "Edit"
+msgstr "Редактировать"
+
+#: templates/tasks/index.html:19
+msgid "Filters"
+msgstr "Фильтры"
+
+#: templates/tasks/index.html:28
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
+
+#: templates/tasks/index.html:34
 msgid "Show"
 msgstr "Показать"
+
+#: templates/tasks/update.html:7
+msgid "Change task"
+msgstr "Изменение задачи"
+
+#: templates/users/create.html:9
+msgid "Register"
+msgstr "Зарегистрировать"
 
 #: templates/users/delete.html:7
 msgid "Deleting a user"
@@ -341,3 +462,24 @@ msgstr "Имя пользователя"
 #: templates/users/index.html:14
 msgid "Full name"
 msgstr "Полное имя"
+
+#: templates/users/update.html:7
+msgid "Change user"
+msgstr "Изменение пользователя"
+
+#, fuzzy
+#~| msgid "Created at"
+#~ msgid "Create at"
+#~ msgstr "Дата создания"
+
+#~ msgid "Hexlet"
+#~ msgstr "Хекслет"
+
+#~ msgid "Hello from Hexlet!"
+#~ msgstr "Привет от Хекслета!"
+
+#~ msgid "Practical programming courses"
+#~ msgstr "Практические курсы по программированию"
+
+#~ msgid "Learn more"
+#~ msgstr "Узнать больше"

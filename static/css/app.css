@@ -1,0 +1,251 @@
+a {
+    text-decoration: none;
+}
+
+/* Добавьте в ваш CSS файл */
+.arrow-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+[aria-expanded="true"] .arrow-icon {
+    transform: rotate(0deg);  /* Стрелка вверх */
+}
+
+[aria-expanded="false"] .arrow-icon {
+    transform: rotate(180deg); /* Стрелка вниз */
+}
+
+/* Добавьте в ваш CSS файл или в <style> блока */
+
+.color-radio-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+    padding: 5px;
+}
+
+.color-radio-btn:hover {
+    transform: scale(1.1);
+}
+
+.color-radio-btn .color-circle {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.color-radio-btn.active .color-circle {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.3);
+    transform: scale(1.1);
+}
+
+.color-radio-btn .color-label {
+    color: #6c757d;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.color-radio-btn.active .color-label {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* Адаптивность для мобилок */
+@media (max-width: 576px) {
+    .color-radio-btn .color-circle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .color-radio-btn .color-label {
+        font-size: 0.7rem;
+    }
+}
+
+/*!* Добавьте в ваш CSS файл *!*/
+
+/*.color-option {*/
+/*    width: 50px;*/
+/*    height: 50px;*/
+/*    border-radius: 50%;*/
+/*    cursor: pointer;*/
+/*    border: 3px solid transparent;*/
+/*    transition: all 0.3s ease;*/
+/*    box-shadow: 0 2px 4px rgba(0,0,0,0.1);*/
+/*    position: relative;*/
+/*}*/
+
+/*!* Выделение выбранного цвета *!*/
+/*.color-option.selected {*/
+/*    border-color: #0d6efd !important;*/
+/*    transform: scale(1.15);*/
+/*    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.3), 0 4px 8px rgba(0,0,0,0.2);*/
+/*}*/
+
+/*!* Галочка на выбранном цвете *!*/
+/*.color-option.selected::after {*/
+/*    content: '✓';*/
+/*    position: absolute;*/
+/*    top: 50%;*/
+/*    left: 50%;*/
+/*    transform: translate(-50%, -50%);*/
+/*    color: white;*/
+/*    font-size: 24px;*/
+/*    font-weight: bold;*/
+/*    text-shadow: 0 1px 3px rgba(0,0,0,0.5);*/
+/*}*/
+
+/*!* Для светлых цветов - темная галочка *!*/
+/*.color-option[data-color="#f8f9fa"].selected::after {*/
+/*    color: #333;*/
+/*    text-shadow: none;*/
+/*}*/
+
+/*.color-option:hover {*/
+/*    transform: scale(1.1);*/
+/*    box-shadow: 0 4px 8px rgba(0,0,0,0.15);*/
+/*}*/
+
+/* Добавьте в ваш CSS файл */
+
+.color-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.color-radio-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    padding: 5px;
+}
+
+.color-radio-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Скрываем стандартный radio */
+.color-radio-btn input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/* Стили для цветного круга */
+.color-circle {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid #dee2e6;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.color-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;  /* или 9999px для круглой формы */
+    color: #fff;
+    font-size: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    line-height: 1.5;
+}
+
+/* Галочка внутри круга */
+.check-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Для светлых цветов - темная галочка */
+/*.color-radio-btn input[type="radio"][value="#f8f9fa"]:checked ~ .color-circle .check-mark {*/
+/*    color: #333;*/
+/*    text-shadow: none;*/
+/*}*/
+
+/* Выделение выбранного цвета - вся магия здесь! */
+.color-radio-btn input[type="radio"]:checked ~ .color-circle {
+    border-color: #0d6efd;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.3);
+}
+
+.color-radio-btn input[type="radio"]:checked ~ .color-circle .check-mark {
+    opacity: 1;
+}
+
+/* Выделение названия */
+/*.color-radio-btn input[type="radio"]:checked ~ .color-label {*/
+/*    color: #0d6efd;*/
+/*    font-weight: 600;*/
+/*}*/
+
+/*.color-label {*/
+/*    margin-top: 6px;*/
+/*    font-size: 0.85rem;*/
+/*    color: #6c757d;*/
+/*    transition: all 0.3s ease;*/
+/*    text-align: center;*/
+/*}*/
+
+/* Адаптивность */
+@media (max-width: 576px) {
+    .color-circle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .check-mark {
+        font-size: 16px;
+    }
+
+    .color-label {
+        font-size: 0.75rem;
+    }
+}
+
+/* Добавьте в ваш CSS */
+.sort-link {
+    color: #212529;
+    transition: color 0.2s ease;
+    gap: 6px;
+}
+
+.sort-link:hover {
+    color: #0d6efd;
+}
+
+.sort-arrow {
+    font-size: 0.7rem;
+    color: #adb5bd;
+    transition: all 0.2s ease;
+}
+
+.sort-arrow.active {
+    color: #0d6efd;
+    font-weight: 700;
+}
+
+.sort-link:hover .sort-arrow {
+    transform: scale(1.2);
+}

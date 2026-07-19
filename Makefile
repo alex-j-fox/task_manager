@@ -35,6 +35,9 @@ start:
 selfcheck:
 	poetry check
 
+check-before-deploy:
+	 $(MANAGE) check --deploy
+
 lint:
 	poetry run flake8 task_manager --exclude=*migrations/
 

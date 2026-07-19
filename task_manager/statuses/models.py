@@ -6,6 +6,12 @@ from django.utils.translation import gettext_lazy as _
 class Status(models.Model):
     name = models.CharField(max_length=50, verbose_name=_('Name'), unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    color = models.CharField(
+            max_length=7,  # для HEX кода (#RRGGBB)
+            default='#fffff',  # белый цвет по умолчанию
+            verbose_name=_('Color'),
+            help_text=_('Color code in HEX format (e.g., #28a745)')
+        )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

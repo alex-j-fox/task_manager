@@ -18,8 +18,44 @@ class TaskForm(forms.ModelForm):
             'status',
             'executor',
             'labels',
+            'image',
+            'video',
+            'attachment',
+            'image_alt'
         )
         required_fields = ('name', 'description', 'status')
+        widgets = {
+            'image': forms.FileInput(attrs={'class': 'form-control', 'accept': 'image/*'}),
+            'video': forms.FileInput(attrs={'class': 'form-control', 'accept': 'video/*'}),
+            'attachment': forms.FileInput(attrs={'class': 'form-control'}),
+            'image_alt': forms.TextInput(attrs={'class': 'form-control'}),
+        }
+
+    def clean_image(self):
+        image = self.cleaned_data.get('image')
+        if image:
+            # Проверка размера
+            if image.size > 5 * 1024 * 1024:  # 5 MB
+                raise forms.ValidationError('Image file too large (> 5 MB)')
+
+            # Проверка типа
+            if not image.content_type.startswith('image/'):
+                raise forms.ValidationError('File is not an image')
+        return image
+
+    def clean_video(self):
+        video = self.cleaned_data.get('video')
+        if video:
+            # Проверка размера
+            if video.size > 100 * 1024 * 1024:  # 100 MB
+                raise forms.ValidationError('Video file too large (> 100 MB)')
+
+            # Проверка расширения
+            allowed = ['mp4', 'mov', 'avi', 'webm']
+            ext = video.name.split('.')[-1].lower()
+            if ext not in allowed:
+                raise forms.ValidationError(f'Unsupported video format. Allowed: {", ".join(allowed)}')
+        return video
 
 
 class TaskFilterForm(django_filters.FilterSet):

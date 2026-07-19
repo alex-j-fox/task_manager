@@ -2,19 +2,39 @@
 
 {% load i18n %}
 {% block content %}
-	<div class="container wrapper flex-grow-1">
+<div class="container wrapper flex-grow-1">
 
-		<h1 class="my-4"></h1>
+    <h1 class="my-4"></h1>
 
-		<h1 class="my-4"></h1>
-		<div class="card">
-			<div class="card-body p-5 bg-light">
-				<div class="display-4">{% trans "Hello from Hexlet!" %}</div>
-				<p class="lead py-2">{% trans "Practical programming courses" %}</p>
-				<hr>
-				<a class="btn btn-primary btn-lg"
-					 href="https://ru.hexlet.io">{% trans "Learn more" %}</a>
-			</div>
-		</div>
-	</div>
+    <h1 class="my-4"></h1>
+    <div class="card">
+        <div class="card-body p-5 bg-light">
+            {% if user.is_authenticated %}
+            <div class="display-4">{% trans "SmartNetwork" %}</div>
+            <p class="lead py-2">{% trans "Task manager" %}</p>
+            <hr>
+            <div class="d-flex flex-wrap gap-3 gap-lg-4 justify-content-center justify-content-lg-start">
+
+                <a class="btn btn-primary btn-lg"
+                   href="/tasks"
+                >{% trans "Tasks" %}</a>
+                <a class="btn btn-outline-primary btn-lg"
+                   href="/statuses"
+                >{% trans "Statuses" %}</a>
+                <a class="btn btn-outline-primary btn-lg"
+                   href="/labels"
+                >{% trans "Labels" %}</a>
+            </div>
+            {% else %}
+            <div class="display-4">{% trans "SmartNetwork" %}</div>
+            <p class="lead py-2">{% trans "Task manager" %}</p>
+            <hr>
+            <a class="btn btn-primary btn-lg"
+               href="https://smart.net.ru"
+               target="_blank"
+            >{% trans "Go to SmartNetwork" %}</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
 {% endblock %}

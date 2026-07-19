@@ -19,15 +19,13 @@
     </thead>
     <tbody>
     {% if labels %}
-      {% for label in labels %}
+      {% for label in labels|dictsort:"id" %}
         <tr>
           <td>{{ label.id }}</td>
-          <td>{{ label.name }}</td>
+          <td><a href="{% url 'labels_update' label.id %}" class="color-btn" style="background-color: {{label.color}};">{{ label.name }}</a></td>
           <td>{{ label.created_at }}</td>
           <td>
-            <a href="{% url 'labels_update' label.id %}">{% trans 'Update' %}</a>
-            <br>
-            <a href="{% url 'labels_delete' label.id %}">{% trans 'Delete' %}</a>
+            <a href="{% url 'labels_delete' label.id %}" title="{% trans 'Delete' %}">❌️</a>
           </td>
         </tr>
       {% endfor %}

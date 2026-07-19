@@ -8,6 +8,9 @@
   <form action="{% url 'users_create' %}" method="post">
     {% trans 'Register' as action %}
     {% include 'form.html' with action=action %}
+    <a href="{% url 'users_index' %}" class="btn btn-secondary">
+      {% trans 'Cancel' %}
+    </a>
   </form>
 
 {% endblock %}

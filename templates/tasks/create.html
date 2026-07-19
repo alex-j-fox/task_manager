@@ -5,9 +5,12 @@
 {% block content %}
 
   <h1 class="my-4">{% trans 'Create task' %}</h1>
-  <form action="{% url 'tasks_create' %}" method="post">
+  <form action="{% url 'tasks_create' %}" method="post" enctype="multipart/form-data">
     {% trans 'Create' as action %}
     {% include 'form.html' with action=action %}
+    <a href="{% url 'tasks_index' %}" class="btn btn-secondary">
+      {% trans 'Cancel' %}
+    </a>
   </form>
 
 {% endblock %}

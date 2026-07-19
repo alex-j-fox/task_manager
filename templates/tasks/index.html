@@ -1,58 +1,89 @@
 {% extends "base.html" %}
 
 {% load i18n django_bootstrap5 %}
+{% load sort_tags %}
 
 {% block content %}
 
-  <h1 class="my-4">{% trans 'Tasks' %}</h1>
-  {% trans 'Create task' as button_value %}
-  {% bootstrap_button button_value button_class="btn-primary mb-3" href="create" %}
+<h1 class="my-4">{% trans 'Tasks' %}</h1>
+{% trans 'Create task' as button_value %}
+{% bootstrap_button button_value button_class="btn-primary mb-3" href="create" %}
 
-  <div class="card mb-3">
-    <div class="card-body bg-light">
-      <form action="{% url 'tasks_index' %}" method="get">
-        {% bootstrap_form filter.form %}
-        {% trans 'Show' as button_value %}
-        {% bootstrap_button button_value button_class="btn-primary" %}
-      </form>
+<div class="card mb-3">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <button class="btn btn-link text-decoration-none p-0"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#filterCollapse"
+                aria-expanded="false">
+            <span class="h5 mb-0">{% trans 'Filters' %}</span>
+
+            <span class="arrow-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                     viewBox="0 0 16 16">
+                    <path d="M8 4L2 10h12L8 4z" fill="currentColor"/>
+                </svg>
+            </span>
+        </button>
+        <a class="btn btn-link text-decoration-none p-0" href="{% url 'tasks_index' %}">{% trans 'Reset filters' %}</a>
     </div>
-  </div>
+    <div class="collapse" id="filterCollapse">
+        <div class="card-body bg-light">
+            <form action="{% url 'tasks_index' %}" method="get">
+                {% bootstrap_form filter.form %}
+                {% trans 'Show' as button_value %}
+                {% bootstrap_button button_value button_class="btn-primary" %}
+            </form>
+        </div>
+    </div>
+</div>
 
-  <div class="table-responsive">
+<div class="table-responsive">
     <table class="table table-striped">
-      <thead>
-      <tr>
-        <th>{% trans 'ID' %}</th>
-        <th>{% trans 'Name' %}</th>
-        <th>{% trans 'Status' %}</th>
-        <th>{% trans 'Author' %}</th>
-        <th>{% trans 'Executor' %}</th>
-        <th>{% trans 'Created at' %}</th>
-        <th></th>
-      </tr>
-      </thead>
-      <tbody>
-      {% if tasks %}
+        <thead>
+        <tr>
+            <th>{% sort_header 'id' current_sort _('ID') request=request %}</th>
+            <th>{% sort_header 'name' current_sort _('Name') request=request %}</th>
+            <th>{% sort_header 'status' current_sort _('Status') request=request %}</th>
+            <th>{% sort_header 'author' current_sort _('Author') request=request %}</th>
+            <th>{% sort_header 'executor' current_sort _('Executor') request=request %}</th>
+            <th>{% sort_header 'created_at' current_sort _('Created at') request=request %}</th>
+            <th>{% trans 'Label' %}</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% if tasks %}
         {% for task in tasks %}
-          <tr>
+        <tr>
             <td>{{ task.id }}</td>
-            <td><a href="{% url 'tasks_detail' task.id %}">{{ task.name }}</a></td>
-            <td>{{ task.status }}</td>
+            <td><a href="{% url 'tasks_detail' task.id %}" class="fw-bold">{{ task.name }}</a>
+            <td><div class="color-btn" style="background-color: {{task.status.color}}">{{ task.status }}</div></td>
             <td>{{ task.author }}</td>
             <td>{{ task.executor|default:'' }}</td>
             <td>{{ task.created_at }}</td>
             <td>
-              <a href="{% url 'tasks_update' task.id %}">{% trans 'Update' %}</a>
-              <br>
-              <a href="{% url 'tasks_delete' task.id %}">{% trans 'Delete' %}</a>
+                {% if task.labels.all %}
+                {% for label in task.labels.all %}
+                <div class="color-btn" style="background-color: {{label.color}}">{{ label }}</div>
+                {% endfor %}
+                {% else %}
+                <span class="text-muted">{% trans 'No labels' %}</span>
+                {% endif %}
             </td>
-          </tr>
+            <td>
+                <a href="{% url 'tasks_update' task.id %}" title="{% trans 'Delete' %}">✏️</a>
+            </td>
+            <td>
+                <a href="{% url 'tasks_delete' task.id %}" title="{% trans 'Delete' %}">❌️</a>
+            </td>
+        </tr>
         {% endfor %}
-      {% endif %}
+        {% endif %}
 
-      </tbody>
+        </tbody>
     </table>
-  </div>
+</div>
 
 
 {% endblock %}

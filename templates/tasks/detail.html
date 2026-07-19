@@ -4,57 +4,179 @@
 
 {% block content %}
 
-  <h1 class="my-4">{% trans 'View a task' %}</h1>
+<h1 class="my-4">{% trans 'View a task' %}</h1>
 
-  <div class="card mb-3">
-    <div class="card-header bg-secondary text-white">
-      <h2>{{ task.name }}</h2>
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-gradient-primary text-black-50">
+        <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>{% trans 'Task information' %}</h5>
     </div>
-    <div class="card-body bg-light">
-      <p>{{ task.description }}</p>
-      <hr>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <tbody>
+                <tr>
+                    <th class="bg-light" style="width: 30%;">
+                        <i class="fas fa-user-circle me-2 text-primary"></i>{% trans 'Author' %}
+                    </th>
+                    <td><strong>{{ task.author }}</strong></td>
+                </tr>
+                <tr>
+                    <th class="bg-light">
+                        <i class="fas fa-user-check me-2 text-success"></i>{% trans 'Executor' %}
+                    </th>
+                    <td>
+                        {% trans 'Not assigned' as not_assigned %}
+                        <strong>{{ task.executor|default:not_assigned }}</strong></td>
+                </tr>
+                <tr>
+                    <th class="bg-light">
+                        <i class="fas fa-tag me-2 text-warning"></i>{% trans 'Status' %}
+                    </th>
+                    <td>
+                        <div class="color-btn" style="background-color: {{task.status.color}}">{{ task.status }}</div>
+                    </td>
+                </tr>
+                <tr>
+                    <th class="bg-light">
+                        <i class="fas fa-calendar-alt me-2 text-info"></i>{% trans 'Created at' %}
+                    </th>
+                    <td><strong>{{ task.created_at|date:"d E Y H:i" }}</strong></td>
+                </tr>
+                <tr>
+                    <th class="bg-light">
+                        <i class="fas fa-tags me-2 text-success"></i>{% trans 'Labels' %}
+                    </th>
+                    <td>
+                        {% if task.labels.all %}
+                        {% for label in task.labels.all %}
+                        <div class="color-btn" style="background-color: {{label.color}}">{{ label }}</div>
+                        {% endfor %}
+                        {% else %}
+                        <span class="text-muted">{% trans 'No labels' %}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th class="bg-light">
+                        <i class="fas fa-align-left me-2 text-secondary"></i>{% trans 'Description' %}
+                    </th>
+                    <td>
+                        {% trans 'No description' as no_description %}
+                        {{ task.description|default:no_description }}
+                    </td>
+                </tr>
 
-      <div class="container">
-        <div class="row p-1">
-          <div class="col">{% translate 'Author' %}</div>
-          <div class="col">{{ task.author }}</div>
-        </div>
+                <!-- Изображение -->
+                <tr>
+                    <th class="bg-light">
+                        <i class="fas fa-image me-2 text-primary"></i>{% trans 'Image' %}
+                    </th>
+                    <td>
+                        {% if task.image %}
+                        <div class="mb-2">
+                            <img src="{{ task.image.url }}"
+                                 alt="{{ task.image_alt|default:task.name }}"
+                                 class="img-fluid rounded"
+                                 style="max-height: 200px; max-width: 100%;">
+                            {% if task.image_alt %}
+                            <div class="text-muted small mt-1">
+                                <i class="fas fa-info-circle me-1"></i>{{ task.image_alt }}
+                            </div>
+                            {% endif %}
+                            <div class="mt-1">
+                                <a href="{{ task.image.url }}" class="btn btn-sm btn-outline-primary" target="_blank">
+                                    <i class="fas fa-external-link-alt me-1"></i>{% trans 'Open' %}
+                                </a>
+                            </div>
+                        </div>
+                        {% else %}
+                        <span class="text-muted">{% trans 'No image' %}</span>
+                        {% endif %}
+                    </td>
+                </tr>
 
-        <div class="row p-1">
-          <div class="col">{% trans 'Executor' %}</div>
-          <div class="col">{{ task.executor }}</div>
-        </div>
+                <!-- Видео -->
+                <tr>
+                    <th class="bg-light">
+                        <i class="fas fa-video me-2 text-danger"></i>{% trans 'Video' %}
+                    </th>
+                    <td>
+                        {% if task.video %}
+                        <div class="mb-2">
+                            <video controls class="w-100" style="max-height: 300px;">
+                                <source src="{{ task.video.url }}" type="video/mp4">
+                                <source src="{{ task.video.url }}" type="video/webm">
+                                {% trans 'Your browser does not support video.' %}
+                            </video>
+                            {% if task.video_duration %}
+                            <div class="text-muted small mt-1">
+                                <i class="fas fa-clock me-1"></i>{% trans 'Duration' %}: {{ task.video_duration }}
+                            </div>
+                            {% endif %}
+                            <div class="mt-1">
+                                <a href="{{ task.video.url }}" class="btn btn-sm btn-outline-danger" target="_blank">
+                                    <i class="fas fa-external-link-alt me-1"></i>{% trans 'Open' %}
+                                </a>
+                            </div>
+                        </div>
+                        {% else %}
+                        <span class="text-muted">{% trans 'No video' %}</span>
+                        {% endif %}
+                    </td>
+                </tr>
 
-        <div class="row p-1">
-          <div class="col">{% trans 'Status' %}</div>
-          <div class="col">{{ task.status }}</div>
+                <!-- Прикрепленный файл -->
+                <tr>
+                    <th class="bg-light">
+                        <i class="fas fa-paperclip me-2 text-secondary"></i>{% trans 'Attached file' %}
+                    </th>
+                    <td>
+                        {% if task.attachment %}
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fas fa-file fa-2x text-secondary"></i>
+                            <div>
+                                <div>
+                                    <a href="{{ task.attachment.url }}" target="_blank" class="fw-bold">
+                                        <!--                    {{ task.attachment.name|cut:"user_" }}-->
+                                        <!--                    {{ task.author.id|stringformat:"s" }}-->
+                                        {{ task.attachment.name|cut:"files/" }}
+                                    </a>
+                                </div>
+                                {% if task.file_size %}
+                                <div class="text-muted small">
+                                    <i class="fas fa-weight-hanging me-1"></i>{% trans 'Size' %}: {{
+                                    task.file_size|filesizeformat }}
+                                </div>
+                                {% endif %}
+                                <div class="mt-1">
+                                    <a href="{{ task.attachment.url }}" class="btn btn-sm btn-outline-secondary"
+                                       download>
+                                        <i class="fas fa-download me-1"></i>{% trans 'Download' %}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <span class="text-muted">{% trans 'No attachment files' %}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                </tbody>
+            </table>
         </div>
-
-        <div class="row p-1">
-          <div class="col">{% trans 'Created at' %}</div>
-          <div class="col">{{ task.created_at }}</div>
-        </div>
-
-        <div class="row p-1">
-          <div class="col">
-            <div class="col"><h6>{% trans 'Labels' %}:</h6></div>
-            <ul class="col">
-              {% for label in task.labels.all %}
-                <li>{{ label }}</li>
-              {% endfor %}
-            </ul>
-          </div>
-        </div>
-
-        <div class="row p-1">
-          <div class="col">
-            <a href="{% url 'tasks_update' task.id %}">{% trans 'Update' %}</a>
-            <br>
-            <a href="{% url 'tasks_delete' task.id %}">{% trans 'Delete' %}</a>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
-
+    <div class="card-footer bg-light">
+        <div class="d-flex gap-2 justify-content-end">
+            <a href="{% url 'tasks_index' %}" class="btn btn-secondary btn-md">
+                <i class="fas fa-edit me-1"></i>{% trans 'Back' %}
+            </a>
+            <a href="{% url 'tasks_update' task.id %}" class="btn btn-warning btn-md">
+                <i class="fas fa-edit me-1"></i>{% trans 'Edit' %}
+            </a>
+            <a href="{% url 'tasks_delete' task.id %}" class="btn btn-danger btn-md">
+                <i class="fas fa-trash me-1"></i>{% trans 'Delete' %}
+            </a>
+        </div>
+    </div>
+</div>
 {% endblock %}

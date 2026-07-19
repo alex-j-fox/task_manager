@@ -11,6 +11,8 @@
     {% csrf_token %}
     {% trans 'Yes, delete' as button_value %}
     {% bootstrap_button button_value button_class="btn btn-danger" %}
-  </form>
+    <a href="{% url 'labels_index' %}" class="btn btn-secondary">
+      {% trans 'Cancel' %}
+    </a>  </form>
 
 {% endblock %}

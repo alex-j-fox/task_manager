@@ -19,6 +19,21 @@ class IndexView(FilterView, CustomIndexView):
     filterset_class = TaskFilterForm
     context_object_name = 'tasks'
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        sort_by = self.request.GET.get('sort', '-id')
+
+        valid_sort_fields = ['id', '-id', 'name', '-name', 'status', '-status', 'author', '-author', 'executor', '-executor', 'created_at', '-created_at']
+        if sort_by not in valid_sort_fields:
+            sort_by = '-id'
+
+        return queryset.order_by(sort_by)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['current_sort'] = self.request.GET.get('sort', '-id')
+        return context
+
 
 class TaskCreateView(CustomCreateView):
     template_name = 'tasks/create.html'
@@ -52,6 +67,16 @@ class TaskUpdateView(CustomUpdateView):
     model = Task
     success_url = reverse_lazy('tasks_index')
     success_message = _('Task successfully updated')
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        # Добавляем файлы в аргументы формы
+        if self.request.method in ('POST', 'PUT'):
+            kwargs.update({
+                'data': self.request.POST,
+                'files': self.request.FILES,
+            })
+        return kwargs
 
 
 class TaskDeleteView(CustomDeleteView):

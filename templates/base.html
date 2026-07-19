@@ -3,6 +3,7 @@
 {% load django_bootstrap5 %}
 {% load i18n %}
 {% get_current_language as LANGUAGE_CODE %}
+{% load static %}
 
 
 <html lang="{{ LANGUAGE_CODE|default:'en-us' }}">
@@ -11,9 +12,10 @@
   <meta name="viewport"
         content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <meta name="description" content="{% trans "Task manager Hexlet" %}">
-  <title>{% block title %}{% trans "Task manager Hexlet" %}{% endblock %}</title>
+  <meta name="description" content="{% trans 'Task manager Hexlet' %}">
+  <title>{% block title %}{% trans "Task manager SmartNetwork" %}{% endblock %}</title>
   {% bootstrap_css %}
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
   {% bootstrap_javascript %}
 </head>
 
