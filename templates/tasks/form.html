@@ -1,0 +1,156 @@
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block content %}
+    <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col-lg-8">
+                {# --- ОСНОВНАЯ ИНФОРМАЦИЯ --- #}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">{{ _('Task information') }}</h5>
+                    </div>
+                    <div class="card-body">  
+                        {# Добавляем все поля, которые будем рисовать вручную #}
+                        {% bootstrap_form form exclude='status,executor,labels,image,video,attachment' %}
+                    </div>
+                </div>
+
+                {# --- ВЫБОР ПОЛЬЗОВАТЕЛЕЙ И СТАТУСОВ --- #}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">{{ _('Assignment') }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {% bootstrap_field form.status form_group_class="mb-3" %}
+                                    {% if form.status.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.status.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {% bootstrap_field form.executor form_group_class="mb-3" %}
+                                    {% if form.executor.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.executor.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Поле labels -->
+                        <div class="mb-3">
+                            {% bootstrap_field form.labels form_group_class="mb-3" %}
+                            {% if form.labels.errors %}
+                            <div class="invalid-feedback d-block">{{ form.labels.errors }}</div>
+                            {% endif %}
+                            <div class="form-text">{{ _('Hold Ctrl/Cmd to select multiple labels') }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                {# --- ФАЙЛОВЫЕ ПОЛЯ --- #}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">{{ _('Attachments') }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Изображение -->
+                        <div class="mb-4">
+                            {% include "tasks/file_field.html" with field=form.image object=object field_name='image' accept='image/*' %}
+                        </div>
+
+                        <!-- Видео -->
+                        <div class="mb-4">
+                            {% include "tasks/file_field.html" with field=form.video object=object field_name='video' accept='video/*' %}
+                        </div>
+
+                        <!-- Вложение -->
+                        <div class="mb-3">
+                            {% include "tasks/file_field.html" with field=form.attachment object=object field_name='attachment' %}
+                        </div>
+                    </div>
+                </div>
+
+                {# --- ДЕЙСТВИЯ --- #}
+                <div class="card">
+                    <div class="card-body">
+                        <button type="submit" class="btn btn-primary w-100 mb-2">
+                            {% if object %}
+                            <i class="bi bi-pencil"></i> {{ _('Update') }}
+                            {% else %}
+                            <i class="bi bi-plus-circle"></i> {{ _('Create') }}
+                            {% endif %}
+                        </button>
+                        <a href="{{ back_url }}" class="btn btn-secondary w-100">
+                            <i class="bi bi-arrow-left"></i> {{ _('Back') }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+{% endblock %}
+
+<!-- JavaScript для превью файлов -->
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Превью для изображений
+        const imageInput = document.getElementById('{{ form.image.id_for_label }}');
+        if (imageInput) {
+            imageInput.addEventListener('change', function(e) {
+                const preview = document.getElementById('image-preview');
+                const file = this.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.innerHTML = `
+                        <div class="mt-2">
+                            <img src="${e.target.result}" class="img-fluid rounded" 
+                                 style="max-height: 200px; width: auto;">
+                        </div>
+                    `;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    preview.innerHTML = '';
+                }
+            });
+        }
+
+        // Превью для видео
+        const videoInput = document.getElementById('{{ form.video.id_for_label }}');
+        if (videoInput) {
+            videoInput.addEventListener('change', function(e) {
+                const preview = document.getElementById('video-preview');
+                const file = this.files[0];
+                if (file && file.type.startsWith('video/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.innerHTML = `
+                        <div class="mt-2">
+                            <video controls style="max-width: 100%; max-height: 200px;">
+                                <source src="${e.target.result}" type="${file.type}">
+                                {{ _('Your browser does not support video playback.') }}
+                            </video>
+                            <p class="mt-1 small text-muted">${file.name} (${(file.size/1024/1024).toFixed(1)} MB)</p>
+                        </div>
+                    `;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    preview.innerHTML = '';
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

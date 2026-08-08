@@ -7,10 +7,7 @@
   <h1 class="my-4">{% trans 'Change task' %}</h1>
   <form action="{% url 'tasks_update' task.id %}" method="post" enctype="multipart/form-data">
     {% trans 'Change' as action %}
-    {% include 'form.html' with action=action %}
-    <a href="{% url 'tasks_index' %}" class="btn btn-secondary">
-      {% trans 'Cancel' %}
-    </a>
+    {% include 'tasks/form.html' with action=action %}
   </form>
 
 {% endblock %}

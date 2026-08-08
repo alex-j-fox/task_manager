@@ -9,6 +9,7 @@ from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from task_manager.mixins import AuthAndProfileOwnershipMixin
 from task_manager.users.forms import UserForm
 from task_manager.users.models import User
+from task_manager.utils import BackButton
 
 
 class IndexView(ListView):
@@ -24,6 +25,16 @@ class UserCreateView(SuccessMessageMixin, CreateView):
     success_url = reverse_lazy('login')
     success_message = _('User successfully registered')
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        # Получаем URL для кнопки "Назад"
+        back_btn = BackButton(self.request)
+        context['back_url'] = back_btn.get_url('users_index')
+        context['next_url'] = self.request.GET.get('next', '')
+
+        return context
+
 
 class UserUpdateView(AuthAndProfileOwnershipMixin,
                      SuccessMessageMixin,
@@ -33,6 +44,16 @@ class UserUpdateView(AuthAndProfileOwnershipMixin,
     form_class = UserForm
     success_url = reverse_lazy('users_index')
     success_message = _('User successfully updated')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        # Получаем URL для кнопки "Назад"
+        back_btn = BackButton(self.request)
+        context['back_url'] = back_btn.get_url('users_index')
+        context['next_url'] = self.request.GET.get('next', '')
+
+        return context
 
 
 class UserDeleteView(AuthAndProfileOwnershipMixin,
@@ -57,3 +78,13 @@ class UserDeleteView(AuthAndProfileOwnershipMixin,
             messages.error(self.request,
                            _('Cannot delete user because it is in use'))
             return redirect(self.success_url)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        # Получаем URL для кнопки "Назад"
+        back_btn = BackButton(self.request)
+        context['back_url'] = back_btn.get_url('users_index')
+        context['next_url'] = self.request.GET.get('next', '')
+
+        return context

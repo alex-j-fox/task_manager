@@ -1,0 +1,291 @@
+{% load django_bootstrap5 %}
+{% load file_extras %}
+
+
+<div class="file-field-wrapper mb-3">
+    <label for="{{ field.id_for_label }}" class="form-label">
+        {{ field.label }}
+        {% if field.field.required %}
+        <span class="text-danger">*</span>
+        {% endif %}
+    </label>
+
+    {# --- Отображение текущего файла --- #}
+    {% if object and field.value %}
+    <div class="current-file mb-2 p-2 border rounded bg-light" id="{{ field.name }}-container">
+        <div class="d-flex align-items-start">
+            <div class="flex-shrink-0 me-2">
+                {% if field.name == 'image' %}
+                <i class="bi bi-image fs-3 text-primary"></i>
+                {% elif field.name == 'video' %}
+                <i class="bi bi-play-btn fs-3 text-danger"></i>
+                {% else %}
+                <i class="bi bi-file-earmark fs-3 text-secondary"></i>
+                {% endif %}
+            </div>
+            <div class="flex-grow-1 text-truncate">
+                <div>
+                    <a href="{{ field.value.url }}" target="_blank" class="">
+                        {{ field.value.name|filename }}
+                    </a>
+                </div>
+                <div class="small text-muted">
+                    {{ field.value.size|filesizeformat }}
+                </div>
+
+                <div class="mt-1">
+                    <button type="button"
+                            class="btn btn-danger btn-sm delete-file-btn"
+                            data-field="{{ field.name }}"
+                            data-url="{{ field.value.url }}"
+                            data-filename="{{ field.value.name|filename }}">
+                        <i class="bi bi-trash"></i> {{ _('Delete') }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# --- Скрытое поле для отметки удаления --- #}
+    <input type="hidden"
+           name="{{ field.name }}-delete"
+           id="{{ field.id_for_label }}-delete"
+           value="">
+    {% endif %}
+
+    {# --- Кнопка "+" для показа поля загрузки --- #}
+    <div class="file-upload-toggle mb-2">
+        <button type="button"
+                class="btn btn-outline-primary btn-sm toggle-file-input"
+                data-target="{{ field.id_for_label }}">
+            {% if object and field.value %}
+            <i class="bi bi-plus-circle"></i>
+            {{ _('Change file') }}
+            {% else %}
+            <i class="bi bi-plus-pencil"></i>
+            {{ _('Add file') }}
+            {% endif %}
+        </button>
+    </div>
+
+    {# --- Поле загрузки файла --- #}
+    <div class="file-input-wrapper" id="{{ field.id_for_label }}-wrapper" style="display: none;">
+        {% if field.help_text %}
+        <div class="form-text mb-1">{{ field.help_text }}</div>
+        {% endif %}
+        <input type="file"
+               name="{{ field.name }}"
+               id="{{ field.id_for_label }}"
+               class="form-control{% if field.errors %} is-invalid{% endif %}"
+               {% if accept %}accept="{{ accept }}" {% endif %}>
+
+        {# --- Превью для нового файла --- #}
+        <div id="{{ field.id_for_label }}-preview" class="mt-2" style="display: none;"></div>
+
+        {# --- Кнопка отмены --- #}
+        <button type="button"
+                class="btn btn-sm btn-secondary mt-2 cancel-file-input"
+                data-target="{{ field.id_for_label }}">
+            <i class="bi bi-x-circle"></i> {{ _('Cancel') }}
+        </button>
+    </div>
+
+    {# --- Ошибки --- #}
+    {% if field.errors %}
+    <div class="invalid-feedback d-block">
+        {% for error in field.errors %}
+        <div>{{ error }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Переменные ---
+        const fileInput = document.getElementById('{{ field.id_for_label }}');
+        const previewDiv = document.getElementById('{{ field.id_for_label }}-preview');
+        const wrapper = document.getElementById('{{ field.id_for_label }}-wrapper');
+        const toggleBtn = document.querySelector(`.toggle-file-input[data-target="{{ field.id_for_label }}"]`);
+        const cancelBtn = document.querySelector(`.cancel-file-input[data-target="{{ field.id_for_label }}"]`);
+        const deleteBtn = document.querySelector(`.delete-file-btn[data-field="{{ field.name }}"]`);
+        const deleteHidden = document.getElementById('{{ field.id_for_label }}-delete');
+        const fileContainer = document.getElementById('{{ field.name }}-container');
+
+        // --- Функция показа/скрытия ---
+        function showFileInput() {
+            if (wrapper) {
+                wrapper.style.display = 'block';
+            }
+            if (toggleBtn) {
+                toggleBtn.style.display = 'none';
+            }
+        }
+
+        function hideFileInput() {
+            if (wrapper) {
+                wrapper.style.display = 'none';
+            }
+            if (toggleBtn) {
+                toggleBtn.style.display = 'inline-block';
+            }
+            // Очищаем превью
+            if (previewDiv) {
+                previewDiv.style.display = 'none';
+                previewDiv.innerHTML = '';
+            }
+            // Очищаем поле
+            if (fileInput) {
+                fileInput.value = '';
+            }
+        }
+
+        // --- Обработчик кнопки "+" ---
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showFileInput();
+            });
+        }
+
+        // --- Обработчик кнопки "Отмена" ---
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                hideFileInput();
+            });
+        }
+
+        // --- Обработчик выбора файла ---
+        if (fileInput && previewDiv) {
+            fileInput.addEventListener('change', function(e) {
+                const file = this.files[0];
+                if (!file) {
+                    previewDiv.style.display = 'none';
+                    previewDiv.innerHTML = '';
+                    return;
+                }
+
+                previewDiv.style.display = 'block';
+
+                // Для изображений
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewDiv.innerHTML = `
+                        <div class="text-center p-2 border rounded">
+                            <img src="${e.target.result}" class="img-fluid" 
+                                 style="max-height: 150px;">
+                            <p class="mt-1 small text-muted">${file.name}</p>
+                        </div>
+                    `;
+                    };
+                    reader.readAsDataURL(file);
+                }
+                // Для видео
+                else if (file.type.startsWith('video/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewDiv.innerHTML = `
+                        <div class="text-center p-2 border rounded">
+                            <video controls style="max-width: 100%; max-height: 150px;">
+                                <source src="${e.target.result}" type="${file.type}">
+                            </video>
+                            <p class="mt-1 small text-muted">${file.name}</p>
+                        </div>
+                    `;
+                    };
+                    reader.readAsDataURL(file);
+                }
+                // Для других файлов
+                else {
+                    const iconMap = {
+                        'pdf': 'bi-file-pdf text-danger',
+                        'doc': 'bi-file-word text-primary',
+                        'docx': 'bi-file-word text-primary',
+                        'txt': 'bi-file-text text-secondary',
+                        'zip': 'bi-file-zip text-warning',
+                        'rar': 'bi-file-zip text-warning',
+                        'xls': 'bi-file-excel text-success',
+                        'xlsx': 'bi-file-excel text-success',
+                        'ppt': 'bi-file-ppt text-warning',
+                        'pptx': 'bi-file-ppt text-warning'
+                    };
+
+                    const ext = file.name.split('.').pop().toLowerCase();
+                    const iconClass = iconMap[ext] || 'bi-file-earmark text-secondary';
+                    const iconParts = iconClass.split(' ');
+
+                    previewDiv.innerHTML = `
+                    <div class="p-2 border rounded bg-light">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0 me-2 fs-2 ${iconParts[1] || ''}">
+                                <i class="bi ${iconParts[0] || 'bi-file-earmark'}"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold">${file.name}</div>
+                                <div>
+                                    <span class="badge bg-secondary">${(file.size/1024).toFixed(1)} KB</span>
+                                    <span class="badge bg-info">${ext.toUpperCase()}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                }
+            });
+        }
+
+        // --- УДАЛЕНИЕ ФАЙЛА ---
+        if (deleteBtn) {
+            deleteBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                if (confirm('{{ _("Are you sure you want to delete this file?") }}')) {
+                    // Отмечаем файл для удаления
+                    if (deleteHidden) {
+                        deleteHidden.value = 'true';
+                    }
+
+                    // Скрываем контейнер с файлом
+                    if (fileContainer) {
+                        fileContainer.style.display = 'none';
+                    }
+
+                    // Меняем кнопку "+" на "Add file"
+                    if (toggleBtn) {
+                        toggleBtn.innerHTML = `
+                        <i class="bi bi-plus-circle"></i> 
+                        {{ _('Add file') }}
+                    `;
+                        toggleBtn.style.display = 'inline-block';
+                    }
+
+                    // Скрываем поле загрузки если открыто
+                    if (wrapper) {
+                        wrapper.style.display = 'none';
+                    }
+
+                    // Показываем уведомление
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-success alert-dismissible fade show mt-2';
+                    alertDiv.innerHTML = `
+                    <i class="bi bi-check-circle"></i> 
+                    {{ _('File marked for deletion. It will be deleted when you save the form.') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                    document.querySelector('.file-field-wrapper').appendChild(alertDiv);
+
+                    // Автоматически скрываем уведомление через 5 секунд
+                    setTimeout(() => {
+                        if (alertDiv) {
+                            alertDiv.remove();
+                        }
+                    }, 5000);
+                }
+            });
+        }
+    });
+</script>
+

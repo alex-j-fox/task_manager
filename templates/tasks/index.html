@@ -2,6 +2,7 @@
 
 {% load i18n django_bootstrap5 %}
 {% load sort_tags %}
+{% load static %}
 
 {% block content %}
 
@@ -38,12 +39,13 @@
     </div>
 </div>
 
-<div class="table-responsive">
+<div>
     <table class="table table-striped">
         <thead>
         <tr>
             <th>{% sort_header 'id' current_sort _('ID') request=request %}</th>
-            <th>{% sort_header 'name' current_sort _('Name') request=request %}</th>
+            <th>{% sort_header 'name' current_sort _('Title') request=request %}</th>
+            <th>{% sort_header 'code' current_sort _('Code') request=request %}</th>
             <th>{% sort_header 'status' current_sort _('Status') request=request %}</th>
             <th>{% sort_header 'author' current_sort _('Author') request=request %}</th>
             <th>{% sort_header 'executor' current_sort _('Executor') request=request %}</th>
@@ -58,21 +60,49 @@
         <tr>
             <td>{{ task.id }}</td>
             <td><a href="{% url 'tasks_detail' task.id %}" class="fw-bold">{{ task.name }}</a>
-            <td><div class="color-btn" style="background-color: {{task.status.color}}">{{ task.status }}</div></td>
+            <td>{{ task.code }}</td>
+<!--            <td><div class="color-btn" style="background-color: {{task.status.color}}">{{ task.status }}</div></td>-->
+            <td>
+                <div class="status-badge color-btn"
+                     data-task-id="{{ task.id }}"
+                     style="background-color: {{task.status.color}}">
+                        
+                        <span class="current-status badge bg-{{ task.status.color|default:'secondary' }}">
+<!--                        <span>-->
+                            {{ task.status.name }}
+                        </span>
+
+                    {# Выпадающий список статусов #}
+                    <div class="status-dropdown dropdown-menu">
+                        {% for status in available_statuses %}
+                        <a class="dropdown-item status-item"
+                           href="#"
+                           data-status-id="{{ status.id }}"
+                           data-status-name="{{ status.name }}"
+                           data-status-color="{{ status.color|default:'secondary' }}">
+                                    <span class="badge">
+                                        ●
+                                    </span>
+                            {{ status.name }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </td>
             <td>{{ task.author }}</td>
             <td>{{ task.executor|default:'' }}</td>
             <td>{{ task.created_at }}</td>
             <td>
                 {% if task.labels.all %}
                 {% for label in task.labels.all %}
-                <div class="color-btn" style="background-color: {{label.color}}">{{ label }}</div>
+                <div class="badge color-btn label-col" style="background-color: {{label.color}}">{{ label }}</div>
                 {% endfor %}
                 {% else %}
                 <span class="text-muted">{% trans 'No labels' %}</span>
                 {% endif %}
             </td>
             <td>
-                <a href="{% url 'tasks_update' task.id %}" title="{% trans 'Delete' %}">✏️</a>
+                <a href="{% url 'tasks_update' task.id %}" title="{% trans 'Update' %}">✏️</a>
             </td>
             <td>
                 <a href="{% url 'tasks_delete' task.id %}" title="{% trans 'Delete' %}">❌️</a>
@@ -85,5 +115,8 @@
     </table>
 </div>
 
+{% endblock %}
 
+{% block extra_js %}
+    <script src="{% static 'js/task_status.js' %}"></script>
 {% endblock %}

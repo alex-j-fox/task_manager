@@ -8,7 +8,7 @@
   <form action="{% url 'statuses_update' status.id %}" method="post">
     {% trans 'Change' as action %}
     {% include 'form.html' with action=action %}
-    <a href="{% url 'statuses_index' %}" class="btn btn-secondary">
+    <a href="{{ back_url }}" class="btn btn-secondary">
       {% trans 'Cancel' %}
     </a>
   </form>

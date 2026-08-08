@@ -28,7 +28,8 @@ def file_upload_path(instance, filename):
 
 
 class Task(models.Model):
-    name = models.CharField(max_length=50, verbose_name=_('Name'), unique=True)
+    name = models.CharField(verbose_name=_('Title'), unique=True)
+    code = models.CharField(verbose_name=_('Code'), null=True, blank=True)
     description = models.TextField(verbose_name=_('Description'))
     created_at = models.DateTimeField(auto_now_add=True)
     status = models.ForeignKey('statuses.Status',
@@ -77,8 +78,6 @@ class Task(models.Model):
     )
 
     # Дополнительные поля для хранения информации о файлах
-    image_alt = models.CharField(_('Image alt text'), max_length=200, blank=True)
-    video_duration = models.DurationField(_('Video duration'), null=True, blank=True)
     file_size = models.PositiveIntegerField(_('File size (bytes)'), null=True, blank=True)
 
     def __str__(self):
@@ -117,4 +116,35 @@ class Task(models.Model):
         # Сохраняем размер файла при создании
         if self.attachment and not self.file_size:
             self.file_size = self.attachment.size
+        # Сохраняем перенос строк в описании при создании
+        if self.description:
+            self.description = self.description.replace('\r\n', '\n').replace('\r', '\n')
         super().save(*args, **kwargs)
+        # Если код еще не установлен
+        if not self.code:
+            # Генерируем код
+            self.code = f"TASK-{self.id:04d}"
+            # Сохраняем с кодом (без рекурсии)
+            super().save(update_fields=['code'])
+
+
+"""
+class Comment(models.Model):
+    task = models.ForeignKey(
+        Task,
+        on_delete=models.CASCADE,
+        related_name='comments'
+    )
+    name = models.CharField(max_length=80)
+    email = models.EmailField()
+    body = models.TextField()
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    active = models.BooleanField(default=True)
+        class Meta:
+            ordering = ['created']
+            indexes = [
+            models.Index(fields=['created']),
+            ]
+    def __str__(self):
+        return f'Comment by {self.name} on {self.post}' """

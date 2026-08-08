@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 
 {% load i18n django_bootstrap5 %}
+{% load static %}
+    {% load file_extras %}
 
 {% block content %}
 
@@ -16,6 +18,18 @@
                 <tbody>
                 <tr>
                     <th class="bg-light" style="width: 30%;">
+                        <i class="fas fa-user-circle me-2 text-primary"></i>{% trans 'Title' %}
+                    </th>
+                    <td><strong>{{ task.name }}</strong></td>
+                </tr>
+                <tr>
+                    <th class="bg-light">
+                        <i class="fas fa-user-circle me-2 text-primary"></i>{% trans 'Code' %}
+                    </th>
+                    <td>{{ task.code }}</td>
+                </tr>
+                <tr>
+                    <th class="bg-light">
                         <i class="fas fa-user-circle me-2 text-primary"></i>{% trans 'Author' %}
                     </th>
                     <td><strong>{{ task.author }}</strong></td>
@@ -24,23 +38,49 @@
                     <th class="bg-light">
                         <i class="fas fa-user-check me-2 text-success"></i>{% trans 'Executor' %}
                     </th>
-                    <td>
-                        {% trans 'Not assigned' as not_assigned %}
-                        <strong>{{ task.executor|default:not_assigned }}</strong></td>
+                    {% trans 'Not assigned' as not_assigned %}
+                    {% if task.executor %}
+                    <td><strong>{{ task.executor }}</strong></td>
+                    {% else %}
+                    <td>{{ not_assigned }}</td>
+                    {% endif %}
                 </tr>
                 <tr>
                     <th class="bg-light">
                         <i class="fas fa-tag me-2 text-warning"></i>{% trans 'Status' %}
                     </th>
                     <td>
-                        <div class="color-btn" style="background-color: {{task.status.color}}">{{ task.status }}</div>
+                        <div class="status-badge color-btn"
+                             data-task-id="{{ task.id }}"
+                             style="background-color: {{task.status.color}}">
+                        
+                        <span class="current-status badge">
+                            {{ task.status.name }}
+                        </span>
+
+                            {# Выпадающий список статусов #}
+                            <div class="status-dropdown dropdown-menu">
+                                {% for status in available_statuses %}
+                                <a class="dropdown-item status-item"
+                                   href="#"
+                                   data-status-id="{{ status.id }}"
+                                   data-status-name="{{ status.name }}"
+                                   data-status-color="{{ status.color|default:'secondary' }}">
+                                    <span class="badge">
+                                        ●
+                                    </span>
+                                    {{ status.name }}
+                                </a>
+                                {% endfor %}
+                            </div>
+                        </div>
                     </td>
                 </tr>
                 <tr>
                     <th class="bg-light">
                         <i class="fas fa-calendar-alt me-2 text-info"></i>{% trans 'Created at' %}
                     </th>
-                    <td><strong>{{ task.created_at|date:"d E Y H:i" }}</strong></td>
+                    <td><i>{{ task.created_at|date:"d E Y H:i" }}</i></td>
                 </tr>
                 <tr>
                     <th class="bg-light">
@@ -62,7 +102,7 @@
                     </th>
                     <td>
                         {% trans 'No description' as no_description %}
-                        {{ task.description|default:no_description }}
+                        {{ task.description|linebreaks|default:no_description }}
                     </td>
                 </tr>
 
@@ -74,17 +114,21 @@
                     <td>
                         {% if task.image %}
                         <div class="mb-2">
-                            <img src="{{ task.image.url }}"
-                                 alt="{{ task.image_alt|default:task.name }}"
-                                 class="img-fluid rounded"
-                                 style="max-height: 200px; max-width: 100%;">
+                            <a href="{{ task.image.url }}" target="_blank">
+                                <img src="{{ task.image.url }}"
+                                     alt="{{ task.image_alt|default:task.name }}"
+                                     class="img-fluid rounded"
+                                     style="max-height: 200px; max-width: 100%;">
+                            </a>
                             {% if task.image_alt %}
                             <div class="text-muted small mt-1">
                                 <i class="fas fa-info-circle me-1"></i>{{ task.image_alt }}
                             </div>
                             {% endif %}
+
                             <div class="mt-1">
                                 <a href="{{ task.image.url }}" class="btn btn-sm btn-outline-primary" target="_blank">
+
                                     <i class="fas fa-external-link-alt me-1"></i>{% trans 'Open' %}
                                 </a>
                             </div>
@@ -137,15 +181,13 @@
                             <div>
                                 <div>
                                     <a href="{{ task.attachment.url }}" target="_blank" class="fw-bold">
-                                        <!--                    {{ task.attachment.name|cut:"user_" }}-->
-                                        <!--                    {{ task.author.id|stringformat:"s" }}-->
-                                        {{ task.attachment.name|cut:"files/" }}
+                                        {{ task.attachment.name|filename }}
                                     </a>
                                 </div>
                                 {% if task.file_size %}
                                 <div class="text-muted small">
-                                    <i class="fas fa-weight-hanging me-1"></i>{% trans 'Size' %}: {{
-                                    task.file_size|filesizeformat }}
+                                    <i class="fas fa-weight-hanging me-1"></i>{% trans 'Size' %}:
+                                    {{ task.file_size|filesizeformat }}
                                 </div>
                                 {% endif %}
                                 <div class="mt-1">
@@ -167,7 +209,7 @@
     </div>
     <div class="card-footer bg-light">
         <div class="d-flex gap-2 justify-content-end">
-            <a href="{% url 'tasks_index' %}" class="btn btn-secondary btn-md">
+            <a href="{{ back_url }}" class="btn btn-secondary">
                 <i class="fas fa-edit me-1"></i>{% trans 'Back' %}
             </a>
             <a href="{% url 'tasks_update' task.id %}" class="btn btn-warning btn-md">
@@ -179,4 +221,8 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/task_status.js' %}"></script>
 {% endblock %}

@@ -7,7 +7,7 @@ register = template.Library()
 @register.simple_tag
 def sort_header(field_name, current_sort, label, request=None):
     """Генерирует заголовок для сортировки"""
-    
+
     # Определяем состояние
     is_asc = current_sort == field_name
     is_desc = current_sort == f'-{field_name}'
@@ -35,9 +35,9 @@ def sort_header(field_name, current_sort, label, request=None):
         url = f'?sort={next_sort}'
 
     html = f'''
-    <a href="{url}" style="color: unset">
+    <a href="{url}" class="d-flex align-items-end text-black">
         {label}
-        <span class="sort-arrow {active_class}">{icon}</span>
+        <span class="sort-arrow {active_class} mx-1">{icon}</span>
     </a>
     '''
 
